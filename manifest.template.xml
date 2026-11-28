@@ -15,7 +15,7 @@
   <HighResolutionIconUrl DefaultValue="{{BASE}}/assets/icon-64.png"/>
   <SupportUrl DefaultValue="{{BASE}}/about.html"/>
   <AppDomains>
-    <AppDomain>{{BASE}}</AppDomain>
+    <AppDomain>{{ORIGIN}}</AppDomain>
   </AppDomains>
   <Hosts>
     <Host Name="Document"/>

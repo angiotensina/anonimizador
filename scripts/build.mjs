@@ -39,6 +39,7 @@ const template = readFileSync(join(root, 'manifest.template.xml'), 'utf8');
 const manifest = (base, id, name) =>
   template
     .replaceAll('{{BASE}}', base.replace(/\/$/, ''))
+    .replaceAll('{{ORIGIN}}', new URL(base).origin)
     .replaceAll('{{ID}}', id)
     .replaceAll('{{NAME}}', name)
     .replaceAll('{{VERSION}}', version);
