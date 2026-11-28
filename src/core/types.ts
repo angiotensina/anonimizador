@@ -68,6 +68,8 @@ export interface Span {
 export interface Entity {
   category: Category;
   value: string;
+  /** Cómo se busca en el resto del texto ('name', 'id', 'date', 'address', 'exact', 'none'). */
+  propagate: 'name' | 'exact' | 'date' | 'id' | 'address' | 'none';
 }
 
 export interface Options {

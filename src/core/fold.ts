@@ -4,10 +4,18 @@
  * original. Así una coincidencia encontrada en el texto plegado se puede
  * sustituir en el texto original con los mismos índices.
  */
+/** Variantes tipográficas que Word introduce sola (autocorrección). */
+const TYPO: Record<string, string> = {
+  '’': "'", '‘': "'", 'ʼ': "'", '´': "'", '`': "'",
+  '‐': '-', '\u2011': '-', '‒': '-', '–': '-', '—': '-',
+};
+
 export function foldChar(c: string): string {
   if (c.length !== 1) return c;
   const code = c.charCodeAt(0);
-  if (code < 0x80) return c.toLowerCase();
+  if (code < 0x80) return TYPO[c] ?? c.toLowerCase();
+  const typo = TYPO[c];
+  if (typo) return typo;
   if (code >= 0xd800 && code <= 0xdfff) return c; // mitad de un par sustituto
   const base = c.normalize('NFD').replace(/[̀-ͯ]/g, '');
   const candidate = base.length === 1 ? base : c;
@@ -39,5 +47,5 @@ export function escapeRegExp(s: string): string {
 
 /** Colapsa espacios (incluidos tabuladores y espacios duros) y recorta. */
 export function squash(s: string): string {
-  return s.replace(/[\s ]+/g, ' ').trim();
+  return s.replace(/[\s\u00a0]+/g, ' ').trim();
 }

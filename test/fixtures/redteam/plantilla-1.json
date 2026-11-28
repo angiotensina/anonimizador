@@ -1,0 +1,44 @@
+{
+  "html": "plantilla-1.html",
+  "must": [
+    "HC-0045821",
+    "DE LA FUENTE SAN MIGUEL",
+    "14/09/1948",
+    "nieves.delafuente@example.es",
+    "600 123 456",
+    "ESCUDERO VILLAR",
+    "Tomás Escudero",
+    "ALMENDROS",
+    "VILLAREJO DE LA SIERRA",
+    "29000",
+    "AN0458219377",
+    "28/10234567/81",
+    "50123456Q",
+    "MONTES DE OCA RIVAS",
+    "Dra. Montes",
+    "Sra. de la Fuente",
+    "290345678"
+  ],
+  "hard": [
+    "Begoña",
+    "Nieves refiere"
+  ],
+  "keep": [
+    "Fuente de información",
+    "Sintrom",
+    "Metformina 850 mg/12 h",
+    "Dolores osteoarticulares",
+    "campos pulmonares",
+    "Signo de Murphy negativo",
+    "Hierro sérico 31 µg/dL",
+    "Ferro Sanol 100 mg/24 h",
+    "15/01/2026",
+    "20/01/2026",
+    "NT-proBNP 3.420 pg/mL",
+    "INSUFICIENCIA CARDIACA CON FEVI PRESERVADA",
+    "ANEMIA FERROPÉNICA",
+    "Neumología",
+    "Hematología",
+    "MUJER"
+  ]
+}

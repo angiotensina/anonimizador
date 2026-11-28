@@ -6,7 +6,7 @@ import type { Block, CellRef } from './types';
  * celdas separadas por tabuladores.
  */
 export function toPlainText(blocks: Block[], texts: string[], labelColumns: CellRef[]): string {
-  const clean = (s: string) => s.replace(/[\t  ]+/g, ' ').trim();
+  const clean = (s: string) => s.replace(/[\t\u00a0 ]+/g, ' ').trim();
   const isLabelCol = (t: number, r: number, c: number) =>
     labelColumns.some(l => l.table === t && l.row === r && l.col === c);
 
@@ -34,12 +34,20 @@ export function toPlainText(blocks: Block[], texts: string[], labelColumns: Cell
     for (const c of cols) {
       if (used.has(c)) continue;
       if (isLabelCol(table, row, c) && rowCells.has(c + 1)) {
-        const labels = rowCells.get(c)!;
-        const values = rowCells.get(c + 1)!;
+        const split = (xs: string[]) => xs.flatMap(x => x.split('\n')).map(x => x.replace(/[\t\u00a0 ]+/g, ' ').trim());
+        const labels = split(rowCells.get(c)!);
+        let values = split(rowCells.get(c + 1)!);
+        if (values.every(v => /^:?$/.test(v)) && rowCells.has(c + 2)) {
+          values = split(rowCells.get(c + 2)!);
+          used.add(c + 2);
+        }
         const pairLines: string[] = [];
-        for (let k = 0; k < Math.max(labels.length, values.length); k++) {
-          const l = labels[k] ?? '';
-          const v = values[k] ?? '';
+        // Con líneas en blanco que no cuadran, se emparejan solo las no vacías.
+        const ne = (xs: string[]) => xs.filter(Boolean);
+        const [L, V] = labels.length === values.length ? [labels, values] : [ne(labels), ne(values)];
+        for (let k = 0; k < Math.max(L.length, V.length); k++) {
+          const l = L[k] ?? '';
+          const v = (V[k] ?? '').replace(/^:\s*/, '');
           if (!l && !v) continue;
           const label = l && !/[:]$/.test(l) ? `${l}:` : l;
           pairLines.push(label && v ? `${label} ${v}` : label || v);

@@ -1,0 +1,43 @@
+{
+  "html": "plantilla-2.html",
+  "must": [
+    "73412",
+    "JUAN PABLO IBÁÑEZ",
+    "Juan Pablo",
+    "7 de mayo de 1950",
+    "07/05/1950",
+    "600 98 76 54",
+    "900 12 34 56",
+    "Constitución, 3",
+    "TORREALTA DEL CONDADO",
+    "41000",
+    "45123456D",
+    "41 12345678 09",
+    "IBVR500507918034",
+    "ROLDÁN PEÑA",
+    "Dra. Roldán",
+    "RODILLA PONS",
+    "Ibáñez de Aldecoa",
+    "411234567"
+  ],
+  "hard": [
+    "Encarna"
+  ],
+  "keep": [
+    "desde Urgencias",
+    "Servicio de Cardiología",
+    "Rodilla izquierda: derrame articular",
+    "GONARTROSIS DE RODILLA IZQUIERDA GRADO III",
+    "Rx de rodilla izquierda",
+    "McMurray",
+    "Test de Lachman negativo",
+    "Kellgren-Lawrence",
+    "Vitamina D 18 ng/mL",
+    "Adiro 100 mg/24 h",
+    "Trigon Depot 40 mg",
+    "25/11/2026",
+    "Unidad de Rehabilitación",
+    "VARÓN",
+    "75 años"
+  ]
+}

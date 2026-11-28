@@ -1,0 +1,49 @@
+{
+  "html": "nombres-3.html",
+  "must": [
+    "A00918",
+    "33445566",
+    "30/06/1944",
+    "rosariomdc@example.com",
+    "Alfareros",
+    "Mayo del Campo",
+    "Sra. Mayo",
+    "rosario mayo",
+    "Arrizabalaga",
+    "Altuna",
+    "Ochandiano",
+    "Ugalde",
+    "don Faustino",
+    "Solano Ríos",
+    "Urquiola",
+    "Iribarren",
+    "Vidal-Quadras",
+    "Etxaniz"
+  ],
+  "hard": [
+    "Rosario, de 81",
+    "Charo",
+    "Ainhoa"
+  ],
+  "keep": [
+    "de 81 años",
+    "Mayo de 2025",
+    "Dolores cervicales",
+    "Oftalmología, que objetivó",
+    "consulta de Neurología",
+    "Campo visual por confrontación",
+    "Romberg negativo",
+    "Escala de Downton 3",
+    "14/10/2026",
+    "Holter de 24 horas",
+    "Hierro 66 µg/dL",
+    "Bajo riesgo hemorrágico",
+    "DEFECTO DE CAMPO VISUAL",
+    "SÍNDROME DE CAÍDAS",
+    "Eliquis 5 mg",
+    "Médico Adjunto de Cardiología",
+    "Unidad de Arritmias",
+    "Médico Adjunto. Servicio de Neurología",
+    "Enfermero gestor de casos"
+  ]
+}

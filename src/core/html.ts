@@ -28,6 +28,8 @@ interface Segment {
   node: Text;
   /** Desplazamiento del nodo dentro del texto del bloque. */
   offset: number;
+  /** Caracteres virtuales («\n» de un <br>) justo antes de este nodo. */
+  gap: number;
 }
 
 export interface DomBlocks {
@@ -81,6 +83,8 @@ export function sanitize(doc: Document): void {
       const name = attr.name.toLowerCase();
       if (!KEEP_ATTRS.has(name) || /url\s*\(|expression\s*\(|javascript:/i.test(attr.value)) {
         el.removeAttribute(attr.name);
+      } else if (name === 'style') {
+        el.setAttribute('style', cleanStyle(attr.value));
       }
     }
   }
@@ -88,6 +92,22 @@ export function sanitize(doc: Document): void {
   for (const st of Array.from(doc.querySelectorAll('style'))) {
     st.textContent = (st.textContent ?? '').replace(/url\s*\([^)]*\)/gi, 'none').replace(/@import[^;]*;/gi, '');
   }
+}
+
+/**
+ * Propiedades de estilo de Word que pueden llevar datos: autor de un comentario
+ * (mso-comment-author), códigos de campo, marcadores… Solo se conservan las de formato.
+ */
+const STYLE_KEEP = /^(?!mso-)|^mso-(tab-count|spacerun|list|.*font.*|.*language|line-height-rule|pagination|yfti.*|border.*|padding.*|cell.*|table.*|style-.*|para-margin.*|outline-level|width-source|height-rule|ignore|element-wrap|layout.*|margin.*|highlight|shading|pattern|text-raise|char-.*|hyphenate|vertical-align-alt|row-margin.*|add-space|level.*|special-character|bidi.*|ansi.*|fareast.*|hansi.*|ascii.*|no-proof|kinsoku.*|outline.*|position.*|wrap.*)$/;
+
+function cleanStyle(style: string): string {
+  return style
+    .split(';')
+    .filter(decl => {
+      const prop = decl.split(':')[0]!.trim().toLowerCase();
+      return prop !== '' && STYLE_KEEP.test(prop);
+    })
+    .join(';');
 }
 
 function removeComments(node: Node): void {
@@ -103,7 +123,10 @@ function normalizeWhitespace(root: Node): void {
     for (const c of Array.from(n.childNodes)) {
       if (c.nodeType === TEXT) {
         const t = c as Text;
-        if (!isInside(t, 'PRE')) t.data = t.data.replace(/\r\n?|\n/g, ' ');
+        // Guiones de separación silábica y caracteres invisibles partirían un nombre o un DNI.
+        let d = t.data.replace(/[\u00ad\u200b\u200c\u200d\u2060\ufeff]/g, '').replace(/\u2011/g, '-').replace(/[\u2007\u202f]/g, ' ');
+        if (!isInside(t, 'PRE')) d = d.replace(/\r\n?|\n/g, ' ');
+        if (d !== t.data) t.data = d;
       } else if (c.nodeType === ELEMENT) {
         const tag = (c as Element).tagName.toUpperCase();
         if (tag !== 'STYLE' && tag !== 'SCRIPT') walk(c);
@@ -194,6 +217,8 @@ export function extractBlocks(doc: Document): DomBlocks {
         const tag = (c as Element).tagName.toUpperCase();
         if (tag === 'STYLE' || tag === 'SCRIPT') continue;
         if (tag === 'BR') {
+          // Salto de línea manual (Mayús+Intro): sigue siendo el mismo párrafo/celda,
+          // pero en el texto del bloque cuenta como «\n».
           pendingBreak = true;
           continue;
         }
@@ -209,10 +234,16 @@ export function extractBlocks(doc: Document): DomBlocks {
         const t = c as Text;
         const el = leafBlockOf(t, body);
         // Sangrado del código HTML entre celdas o párrafos: no es contenido.
-        if (/^[\s]*$/.test(t.data.replace(/ /g, 'x')) && isStructural(t.parentElement, el)) continue;
-        if (current !== el || pendingBreak) startBlock(el);
+        if (/^[\s]*$/.test(t.data.replace(/\u00a0/g, 'x')) && isStructural(t.parentElement, el)) continue;
+        let gap = 0;
+        if (current !== el) startBlock(el);
+        else if (pendingBreak) {
+          blocks[blocks.length - 1]!.text += '\n';
+          gap = 1;
+        }
+        pendingBreak = false;
         const b = blocks[blocks.length - 1]!;
-        segments[segments.length - 1]!.push({ node: t, offset: b.text.length });
+        segments[segments.length - 1]!.push({ node: t, offset: b.text.length, gap });
         b.text += t.data;
       }
     }
@@ -250,7 +281,7 @@ export function pairLabelRows(doc: Document, dom: DomBlocks, labelColumns: CellR
     const labels = lines(labelTd);
     const values = lines(valueTd);
     if (labels.length < 2) continue;
-    const blank = (e: Element | undefined) => !e || (e.textContent ?? '').replace(/[\s ]/g, '') === '';
+    const blank = (e: Element | undefined) => !e || (e.textContent ?? '').replace(/[\s\u00a0]/g, '') === '';
     const fragment: Element[] = [];
     for (let i = 0; i < Math.max(labels.length, values.length); i++) {
       if (blank(labels[i]) && blank(values[i])) continue;
@@ -281,7 +312,7 @@ export function applyToDom(dom: DomBlocks, replacements: Replacement[]): void {
       const from = Math.max(r.start, segStart) - segStart;
       const to = Math.min(r.end, segEnd) - segStart;
       const data = seg.node.data;
-      if (first && r.start >= segStart) {
+      if (first) {
         seg.node.data = data.slice(0, from) + r.text + data.slice(to);
         first = false;
       } else {
@@ -291,6 +322,7 @@ export function applyToDom(dom: DomBlocks, replacements: Replacement[]): void {
     // Recalcular desplazamientos de los segmentos de este bloque tras modificar los nodos.
     let off = 0;
     for (const seg of segs) {
+      off += seg.gap;
       seg.offset = off;
       off += seg.node.data.length;
     }
@@ -324,7 +356,8 @@ export function processHtml(html: string, parse: (html: string) => Document, opt
   applyToDom(dom, result.replacements);
   const text = toPlainText(dom.blocks, texts, result.labelColumns);
   pairLabelRows(doc, dom, result.labelColumns);
-  const check = `${text}\n${doc.documentElement.textContent ?? ''}\n${attributeText(doc)}`;
+  // Control de fugas: el texto (un bloque por línea), lo que queda en <head> y los atributos.
+  const check = `${text}\n${doc.head?.textContent ?? ''}\n${attributeText(doc)}`;
   const leaks = findLeaks(check, result.entities);
   const out = serialize(doc);
   return {

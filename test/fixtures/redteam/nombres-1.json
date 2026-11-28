@@ -1,0 +1,47 @@
+{
+  "html": "nombres-1.html",
+  "must": [
+    "C20417",
+    "50734912",
+    "ji.delafuente@example.es",
+    "14/09/1948",
+    "Almendros",
+    "José Ignacio",
+    "Pérez-Llorca",
+    "Pérez Llorca",
+    "de la Fuente",
+    "del Valle",
+    "Benavides",
+    "Zubizarreta",
+    "Olaizola",
+    "Ibarguren",
+    "Urrutia",
+    "Goikoetxea"
+  ],
+  "hard": [
+    "Íñigo",
+    "Nacho"
+  ],
+  "keep": [
+    "Fuente de la anamnesis",
+    "de 78 años",
+    "03/10/2026",
+    "Cardiología, que solicitó",
+    "Holter de 24 horas",
+    "Neumología, que ajustó",
+    "Spiriva Respimat 2,5 µg",
+    "Signo de Lasègue negativo",
+    "Maniobra de Valsalva",
+    "Barthel de 85",
+    "Test de Pfeiffer",
+    "Hierro sérico 48 µg/dL",
+    "Simpson biplano",
+    "NYHA II",
+    "ENFERMEDAD DE PARKINSON",
+    "Adiro 100 mg",
+    "Sintrom según pauta de Hematología",
+    "Eutirox 50 µg",
+    "Seguril 40 mg",
+    "Médico Adjunto de Medicina Interna"
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "html": "plantilla-3.html",
+  "must": [
+    "0091734",
+    "Torre Ruiz de Alda",
+    "María de los Ángeles",
+    "22/02/1949",
+    "Camino de las Eras",
+    "Valdeolmos",
+    "39000",
+    "71.234.567-W",
+    "600 55 44 33",
+    "angeles.torre@example.es",
+    "TRRZ490222918034",
+    "Iñaki",
+    "Goikoetxea",
+    "600 11 22 33",
+    "SÁENZ DE TEJADA",
+    "LERMA",
+    "Sra. de la Torre",
+    "Benavente Ortiz",
+    "Lucía Benavente",
+    "391234567"
+  ],
+  "hard": [
+    "Mª Ángeles"
+  ],
+  "keep": [
+    "Medicina Interna",
+    "20/11/2026",
+    "01/12/2026",
+    "Barthel 90",
+    "Eutirox 75 mcg",
+    "campos pulmonares",
+    "Signo de Blumberg negativo",
+    "Glasgow 15/15",
+    "212 mg/dL",
+    "TG: 150 mg/dL",
+    "Procalcitonina 0,9 ng/mL",
+    "Legionella",
+    "NEUMONÍA ADQUIRIDA EN LA COMUNIDAD",
+    "EPOC GOLD 2",
+    "Levofloxacino 500 mg/24 h",
+    "Mujer"
+  ]
+}

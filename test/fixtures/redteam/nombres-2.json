@@ -1,0 +1,43 @@
+{
+  "html": "nombres-2.html",
+  "must": [
+    "B77301",
+    "09876543",
+    "02/02/1939",
+    "Plaza del Olmo",
+    "O'DONNELL",
+    "O’Donnell",
+    "doña Encarnación",
+    "ENCARNACION (87",
+    "Mendiola",
+    "Ezquerra",
+    "Larrañaga",
+    "Zubiaurre",
+    "D’Ors",
+    "Vilanova",
+    "Arregi",
+    "Berenguer",
+    "Jordi"
+  ],
+  "hard": [
+    "Itziar acude",
+    "Encarna, como"
+  ],
+  "keep": [
+    "Mujer de 87 años",
+    "(Neurología)",
+    "Holter normal",
+    "Hematología",
+    "Campos pulmonares",
+    "Signo de Babinski negativo",
+    "estenosis aórtica severa",
+    "Hierro 41 µg/dL",
+    "Sala de Hemodinámica",
+    "18/11/2026",
+    "Firmado CI para TAVI",
+    "SÍNDROME DE SJÖGREN",
+    "Emconcor 2,5 mg",
+    "Eutirox 75 µg",
+    "Médico Adjunto. Unidad de Hemodinámica"
+  ]
+}
