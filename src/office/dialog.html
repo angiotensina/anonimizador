@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Anonimizador</title>
+  <script src="https://appsforoffice.microsoft.com/lib/1/hosted/office.js"></script>
+  <script src="dialog.js" defer></script>
+  <style>
+    :root {
+      --bg: #ffffff; --fg: #1f2328; --muted: #59636e; --line: #d1d9e0; --accent: #0f6cbd;
+      --accent-fg: #ffffff; --ok: #1a7f37; --err: #c4314b; --chip: #f3f5f7;
+      color-scheme: light dark;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root { --bg: #1f1f1f; --fg: #e6e6e6; --muted: #a0a7af; --line: #3a3f45; --accent: #479ef5;
+        --accent-fg: #0b1a2a; --ok: #54b866; --err: #ff6b81; --chip: #2a2d31; }
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 20px 22px; background: var(--bg); color: var(--fg);
+      font: 14px/1.45 -apple-system, "Segoe UI", system-ui, sans-serif; }
+    header { display: flex; gap: 12px; align-items: flex-start; }
+    .icon { flex: none; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center;
+      font-size: 18px; font-weight: 700; color: #fff; background: var(--accent); }
+    body[data-mode="done"] .icon { background: var(--ok); }
+    body[data-mode="error"] .icon { background: var(--err); }
+    body[data-mode="done"] .icon::after { content: "✓"; }
+    body[data-mode="copy"] .icon::after, body:not([data-mode]) .icon::after { content: "⋯"; }
+    body[data-mode="error"] .icon::after { content: "!"; }
+    h1 { font-size: 16px; margin: 4px 0 2px; }
+    #subtitle { margin: 0; color: var(--muted); }
+    #summary-box { margin-top: 16px; }
+    #summary-box h2, #preview-box summary { font-size: 12px; text-transform: uppercase; letter-spacing: .04em;
+      color: var(--muted); margin: 0 0 6px; font-weight: 600; }
+    ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 4px 12px; }
+    li { display: flex; justify-content: space-between; padding: 4px 8px; background: var(--chip); border-radius: 6px; }
+    .count { font-variant-numeric: tabular-nums; color: var(--muted); }
+    #warnings { margin-top: 12px; padding: 8px 10px; border-left: 3px solid var(--err); background: var(--chip); }
+    #preview-box { margin-top: 14px; }
+    #preview-box summary { cursor: pointer; }
+    pre { margin: 6px 0 0; max-height: 210px; overflow: auto; padding: 10px; border: 1px solid var(--line);
+      border-radius: 6px; white-space: pre-wrap; font: 12px/1.4 ui-monospace, Menlo, monospace; user-select: text; }
+    footer { display: flex; justify-content: flex-end; gap: 8px; margin-top: 18px; }
+    button { font: inherit; padding: 7px 16px; border-radius: 6px; border: 1px solid var(--line);
+      background: transparent; color: var(--fg); cursor: pointer; }
+    button.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-fg); font-weight: 600; }
+    button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="icon" aria-hidden="true"></div>
+    <div>
+      <h1 id="title">Anonimizando…</h1>
+      <p id="subtitle">Preparando el informe.</p>
+    </div>
+  </header>
+  <section id="summary-box" hidden>
+    <h2>Datos sustituidos</h2>
+    <ul id="summary"></ul>
+  </section>
+  <p id="warnings" hidden></p>
+  <details id="preview-box" hidden>
+    <summary>Ver el texto anonimizado</summary>
+    <pre id="preview"></pre>
+  </details>
+  <footer>
+    <button id="close" hidden>Cerrar</button>
+    <button id="copy" class="primary" hidden>Copiar</button>
+  </footer>
+</body>
+</html>

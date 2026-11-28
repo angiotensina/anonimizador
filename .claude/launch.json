@@ -1,0 +1,12 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "anonimizador",
+      "runtimeExecutable": "node",
+      "runtimeArgs": ["scripts/server.mjs"],
+      "port": 3000,
+      "url": "https://localhost:3000"
+    }
+  ]
+}

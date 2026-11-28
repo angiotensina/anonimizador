@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Plantilla: scripts/build.mjs sustituye {{BASE}}, {{ID}}, {{NAME}} y {{VERSION}}. -->
+<OfficeApp xmlns="http://schemas.microsoft.com/office/appforoffice/1.1"
+           xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+           xmlns:bt="http://schemas.microsoft.com/office/officeappbasictypes/1.0"
+           xmlns:ov="http://schemas.microsoft.com/office/taskpaneappversionoverrides"
+           xsi:type="TaskPaneApp">
+  <Id>{{ID}}</Id>
+  <Version>{{VERSION}}</Version>
+  <ProviderName>Clínica Doctor Chamorro</ProviderName>
+  <DefaultLocale>es-ES</DefaultLocale>
+  <DisplayName DefaultValue="{{NAME}}"/>
+  <Description DefaultValue="Anonimiza el informe abierto y lo copia al portapapeles. El informe no sale del equipo."/>
+  <IconUrl DefaultValue="{{BASE}}/assets/icon-32.png"/>
+  <HighResolutionIconUrl DefaultValue="{{BASE}}/assets/icon-64.png"/>
+  <SupportUrl DefaultValue="{{BASE}}/about.html"/>
+  <AppDomains>
+    <AppDomain>{{BASE}}</AppDomain>
+  </AppDomains>
+  <Hosts>
+    <Host Name="Document"/>
+  </Hosts>
+  <Requirements>
+    <Sets DefaultMinVersion="1.1">
+      <Set Name="WordApi" MinVersion="1.1"/>
+      <Set Name="DialogApi" MinVersion="1.2"/>
+    </Sets>
+  </Requirements>
+  <DefaultSettings>
+    <SourceLocation DefaultValue="{{BASE}}/about.html"/>
+  </DefaultSettings>
+  <!-- Word.run exige declarar lectura/escritura aunque el complemento solo lee el documento. -->
+  <Permissions>ReadWriteDocument</Permissions>
+  <VersionOverrides xmlns="http://schemas.microsoft.com/office/taskpaneappversionoverrides" xsi:type="VersionOverridesV1_0">
+    <Hosts>
+      <Host xsi:type="Document">
+        <DesktopFormFactor>
+          <GetStarted>
+            <Title resid="GetStarted.Title"/>
+            <Description resid="GetStarted.Description"/>
+            <LearnMoreUrl resid="About.Url"/>
+          </GetStarted>
+          <FunctionFile resid="Commands.Url"/>
+          <ExtensionPoint xsi:type="PrimaryCommandSurface">
+            <OfficeTab id="TabHome">
+              <Group id="Anon.Group">
+                <Label resid="Group.Label"/>
+                <Icon>
+                  <bt:Image size="16" resid="Icon.16"/>
+                  <bt:Image size="32" resid="Icon.32"/>
+                  <bt:Image size="80" resid="Icon.80"/>
+                </Icon>
+                <Control xsi:type="Button" id="Anon.Copy">
+                  <Label resid="Copy.Label"/>
+                  <Supertip>
+                    <Title resid="Copy.Label"/>
+                    <Description resid="Copy.Tip"/>
+                  </Supertip>
+                  <Icon>
+                    <bt:Image size="16" resid="Icon.16"/>
+                    <bt:Image size="32" resid="Icon.32"/>
+                    <bt:Image size="80" resid="Icon.80"/>
+                  </Icon>
+                  <Action xsi:type="ExecuteFunction">
+                    <FunctionName>anonimizarYCopiar</FunctionName>
+                  </Action>
+                </Control>
+              </Group>
+            </OfficeTab>
+          </ExtensionPoint>
+        </DesktopFormFactor>
+      </Host>
+    </Hosts>
+    <Resources>
+      <bt:Images>
+        <bt:Image id="Icon.16" DefaultValue="{{BASE}}/assets/icon-16.png"/>
+        <bt:Image id="Icon.32" DefaultValue="{{BASE}}/assets/icon-32.png"/>
+        <bt:Image id="Icon.80" DefaultValue="{{BASE}}/assets/icon-80.png"/>
+      </bt:Images>
+      <bt:Urls>
+        <bt:Url id="Commands.Url" DefaultValue="{{BASE}}/commands.html"/>
+        <bt:Url id="About.Url" DefaultValue="{{BASE}}/about.html"/>
+      </bt:Urls>
+      <bt:ShortStrings>
+        <bt:String id="GetStarted.Title" DefaultValue="Anonimizador listo"/>
+        <bt:String id="Group.Label" DefaultValue="Anonimizador"/>
+        <bt:String id="Copy.Label" DefaultValue="Anonimizar y copiar"/>
+      </bt:ShortStrings>
+      <bt:LongStrings>
+        <bt:String id="GetStarted.Description" DefaultValue="En Inicio, pulsa «Anonimizar y copiar» para llevar el informe anonimizado al portapapeles."/>
+        <bt:String id="Copy.Tip" DefaultValue="Sustituye nombre, DNI, historia, dirección y demás datos identificativos, y copia el informe completo al portapapeles. El documento no se modifica."/>
+      </bt:LongStrings>
+    </Resources>
+  </VersionOverrides>
+</OfficeApp>

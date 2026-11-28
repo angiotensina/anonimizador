@@ -1,0 +1,23 @@
+{
+  "name": "anonimizador",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Complemento de Word que anonimiza el informe abierto y lo copia al portapapeles",
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "serve": "node scripts/server.mjs",
+    "dev": "node scripts/build.mjs && node scripts/server.mjs",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "icons": "node scripts/make-icons.mjs",
+    "cert": "sh scripts/make-cert.sh"
+  },
+  "devDependencies": {
+    "@types/office-js": "^1.0.618",
+    "esbuild": "^0.28.2",
+    "happy-dom": "^21.0.4",
+    "typescript": "^7.0.2",
+    "vitest": "^4.1.12"
+  }
+}
